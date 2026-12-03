@@ -1,11 +1,11 @@
 +++
 title = "Links"
 description = "Sites and other stuff I like and that you should too."
-date = 2026-11-27T13:19:39-08:00
+date = 2026-12-03T00:21:49-08:00
 path = "/links"
 template = "links.html"
 [extra]
-display_modified = "Friday, 27 Nov 2026 13:19:39"
+display_modified = "Thursday, 03 Dec 2026 00:21:49"
 +++
 
 ## Contents
@@ -591,6 +591,7 @@ Lex Friedman, creator of many things including [Lex's Games by Lex Friedman](htt
 - [Decarbonize your life](https://heatmap.news/decarbonize-your-life)
 - [Desert Ant Labs: On-device AI models and SDKs](https://desertant.com)
 - [DO POST WHAT IT FELT LIKE TO MAKE YOUR FIRST WEBSITE ↱](https://donotreply.cards/en/do-post-what-it-felt-like-to-make-your-first-website)
+- [Don't paste the AI, please.](https://dontpastetheai.com)
 - [Effects Showroom - TerminalTextEffects Docs](https://chrisbuilds.github.io/terminaltexteffects/showroom/)
 - [European Alternatives](https://european-alternatives.eu/)
 - [Everything's Computer!](https://everythings.computer/)
@@ -1170,6 +1171,7 @@ Lex Friedman, creator of many things including [Lex's Games by Lex Friedman](htt
 - [GLiNet](https://www.youtube.com/@GLTechnologies)
 - [Good Life Road](https://www.youtube.com/@GoodLifeRoad)
 - [Good Old Houses Japan](https://www.youtube.com/@GoodOldHousesJapan)
+- [Good Revenue](https://www.youtube.com/@GoodRevenue)
 - [Gotta Start Somewhere](https://www.youtube.com/@Gotta.Start.Somewhere.)
 - [Grace Leung](https://www.youtube.com/@graceleungyl)
 - [Grace’s Sooda](https://www.youtube.com/@gracesooda)
@@ -1332,7 +1334,6 @@ Lex Friedman, creator of many things including [Lex's Games by Lex Friedman](htt
 - [TK-42Greg](https://www.youtube.com/@TK42Greg.Outpost)
 - [ToKini Andy](https://www.youtube.com/@ToKiniAndy)
 - [Tokyo Cheapo](https://www.youtube.com/@tokyocheapo)
-- [Tommo](https://www.youtube.com/@TommoMcCluskey)
 - [Traveling with Kristin](https://www.youtube.com/@TravelingwithKristin)
 - [Tuma - daily in japan🇯🇵](https://www.youtube.com/@Tuma-dailyinjapan)
 - [Unique Japan Travel](https://www.youtube.com/@UniqueJapanTravel)

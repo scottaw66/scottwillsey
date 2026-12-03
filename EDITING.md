@@ -20,10 +20,14 @@ What changed, in plain sentences. Links work as normal markdown.
 ## Add a media review (book, movie, TV show, music)
 
 1. Export the review image from Quick Reviews into ~/Downloads. The Shortcuts automation runs **Media Review Images** (or run it from the Run page with the image in `website-scripts/scottwillsey/scottwillsey-images/In`).
-2. The clipboard now holds two things, one after the other:
-   - a markdown block (starts with `[<span hidden>`): paste it into **`content/pages/now.md`**, inside `<div class="review-now">`, under the right heading (`### TV Shows`, `### Movies`, `### Books`, `### Music`; add the heading if it isn't there);
-   - a JSON entry (starts with `{` and has `"id"`, `"review"`, `"alttext"`): paste it into **`data/reviews/<category>.json`** as one more item in the list. Category files: `books.json`, `movies.json`, `tvshows.json`, `music.json`. Put a comma between it and its neighbour; the order doesn't matter (the build sorts the list).
-3. Commit. The commit hook sets that category's "Last updated" date (in `data/reviews_meta.json`) and adds it to Recent Updates. Don't change those yourself.
+2. Two dialogs come up: pick the category (Books, Movies, TV Shows, Music), then correct the review text, which is read off the image and often includes the cover's words. Write it as `Title • Year • review • 4 stars`.
+3. The script writes the review into the site itself (since 2026-12-03; nothing to paste):
+   - **`content/pages/now.md`**: at the top of the category's heading inside `<div class="review-now">` (the heading is added if it isn't there). Reviews already there stay: remove old ones by hand when you want.
+   - **`data/reviews/<category>.json`**: one more entry (`books.json`, `movies.json`, `tvshows.json`, `music.json`).
+
+   If you have now.md open in an editor, reload it from disk before typing in it, or saving will put back the old version.
+   Cancel the category dialog and you get the old behaviour instead: the markdown and JSON on the clipboard, to paste into those two files yourself.
+4. Commit. The commit hook sets that category's "Last updated" date (in `data/reviews_meta.json`) and adds it to Recent Updates. Don't change those yourself.
 
 To fix a review's text, edit its `"alttext"` in `data/reviews/<category>.json`.
 
