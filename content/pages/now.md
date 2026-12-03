@@ -1,21 +1,20 @@
 +++
 title = "Now (or Recently)"
 description = "Things I'm doing or find interesting now (or recently)"
-date = 2026-12-03T00:21:49-08:00
+date = 2026-12-03T00:24:54-08:00
 path = "/now"
 template = "now.html"
 [extra]
-display_modified = "Thursday, 03 Dec 2026 00:21:49"
+display_modified = "Thursday, 03 Dec 2026 00:24:54"
 +++
 
 ## Current Personal Status
 >
-> My Claude Brain and dashboard (which I call Brain Control) is really becoming impressive. I have a ton of information at my fingertips and a lot of things happening automatically in the background to bring information to me instead of me digging around trying to find it. This includes everything from automatically generated meeting transcripts to to-dos to server documentation and automations, to inter-service search capability.
+> I'm having fun moving a client's clients to a new RMM service. I'm so very glad to be rid of the old one!
 >
 
 ## Current Projects
 
-- Moving scheduled tasks to Mikan (Mac mini)
 - Expanding consulting services
 
 ## Stuff I've recently enjoyed
