@@ -285,6 +285,13 @@ main > :nth-child(even) { background: var(--wash); }
 .prose td { border-bottom: 1px solid var(--rule); }
 .prose tr:last-child td { border-bottom: 0; }
 .prose .icon { width: 1em; height: 1em; vertical-align: -0.12em; }
+/* Images in the text get a thin border in the speed band's middle orange,
+   so a screenshot with a white or light grey edge doesn't run into the page
+   (Scott, 2026-12-09: without one it was "terrible in some cases"; the
+   Chirashi look had a navy border). The band's yellow was tried first and
+   was too faint on white; 3px was chosen after seeing 2px and 5px. The About portrait's red ring and the 404 cat's
+   lack of a border come later in this file and win. */
+.prose img { border: 3px solid var(--s2); }
 
 /* Footnotes. Without script: a red number in the text and the notes listed
    at the foot of the post. With script, barefoot.min.js swaps each reference
@@ -387,7 +394,7 @@ main > :nth-child(even) { background: var(--wash); }
 .tag-cloud a:hover { background: var(--teal); color: #fff; }
 /* 404 */
 .lost { display: grid; justify-items: start; }
-.lost img { width: min(100%, 25rem); height: auto; }
+.lost img { width: min(100%, 25rem); height: auto; border: 0; }
 
 /* Search (Pagefind's searchbox component, on /search and the 404 page),
    restyled through the custom properties it exposes. Pagefind's own
