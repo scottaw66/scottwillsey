@@ -4,15 +4,13 @@
 {% block description %}Not all who seek find{% endblock description %}
 {% block head %}{% include "partials/search_head.html" %}{% endblock head %}
 {% block main %}
-<div class="wrap">
-  <article class="sheet page-404" data-pagefind-ignore>
-    <header class="plain"><h1 class="title">I CAN HAZ 404?!?</h1></header>
-    <div class="prose">
-      <p class="lost"><img src="/images/cat.svg" alt="404" width="400" height="400" /></p>
-      {% include "partials/search.html" %}
-      <h3>Some Tags</h3>
-      {{<tag_cloud show_count={true} display_number={11} />}}
-    </div>
-  </article>
-</div>
+<article class="doc doc-404" data-pagefind-ignore>
+  <header class="doc-head"><div class="note"></div><h1 class="title">I CAN HAZ 404?!?</h1></header>
+  <div class="prose">
+    <p class="lost"><img src="/images/cat.svg" alt="404" width="400" height="400" /></p>
+    {% include "partials/search.html" %}
+    <h3>Some Tags</h3>
+    {{<tag_cloud show_count={true} display_number={11} />}}
+  </div>
+</article>
 {% endblock main %}

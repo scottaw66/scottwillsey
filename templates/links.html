@@ -4,16 +4,14 @@
 {% block metatitle %}{{ page.title }}{% endblock metatitle %}
 {% block description %}{{ page.description }}{% endblock description %}
 {% block nav %}{{<site_nav here="links" />}}{% endblock nav %}
+{% block cover_toc %}{{<on_this_page toc={page.toc} />}}{% endblock cover_toc %}
 {% block main %}
-<div class="wrap">
-  <article class="sheet page-links">
-    <header class="plain"><h1 class="title">{{ page.title }}</h1></header>
-    <div class="prose">
-      <p>{{ page.description }}</p>
-      {{<updated date={page.date} href="/links" text={page.extra.display_modified} />}}
-      {{<spotlight />}}
-      {{ page.content | safe }}
-    </div>
-  </article>
-</div>
+<article class="doc doc-links">
+  <header class="doc-head"><div class="note">{{<updated date={page.date} href="/links" text={page.extra.display_modified} />}}</div><h1 class="title">{{ page.title }}</h1></header>
+  <div class="prose">
+    <p>{{ page.description }}</p>
+    {{<spotlight />}}
+    {{ page.content | safe }}
+  </div>
+</article>
 {% endblock main %}

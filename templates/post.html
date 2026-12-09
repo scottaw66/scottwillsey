@@ -1,16 +1,21 @@
-{# A single post on its sheet, with the three latest posts under it. #}
+{# A single post as a document (its date and tags in the margin), with the
+   latest four other posts under it. The cover lists the post's h2s ("On
+   this page"). #}
 {% extends "base.html" %}
 {% block title %}{{ page.extra.display_title }}{% endblock title %}
 {% block metatitle %}{{ page.extra.display_title }}{% endblock metatitle %}
 {% block description %}{{ page.description }}{% endblock description %}
 {% block nav %}{{<site_nav here="blog" exact={false} />}}{% endblock nav %}
+{% block cover_toc %}{{<on_this_page toc={page.toc} />}}{% endblock cover_toc %}
 {% block main %}
-<div class="wrap">
-  {{<post_article p={page} />}}
-</div>
-<section class="more" data-pagefind-ignore="all">
-  <div class="wrap">
-    {{<latest_posts />}}
-  </div>
+{{<post_doc p={page} />}}
+{% set sec = get_section(path="_index.md") %}
+{# The four latest posts other than this one: the latest five, leaving this
+   one out, when it is among them; otherwise the latest four. #}
+{% set top = sec.pages[:5] %}
+{% set paths = [top[0].path, top[1].path, top[2].path, top[3].path, top[4].path] %}
+<section class="sec sec-posts" data-pagefind-ignore="all">
+  <div class="mhead"><h2>Latest Posts</h2><a class="more" href="/1">Browse all posts</a></div>
+  <div class="mbody">{% if page.path in paths %}{{<post_toc pages={top} skip={page.path} />}}{% else %}{{<post_toc pages={sec.pages[:4]} />}}{% endif %}</div>
 </section>
 {% endblock main %}

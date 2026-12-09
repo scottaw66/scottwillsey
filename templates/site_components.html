@@ -1,68 +1,83 @@
 {# Site-level Tera v2 components. Loading this file registers them globally
-   (it is never rendered directly). The class names are the Chirashi look's
-   (2026-11-13 redesign), styled in static/css/global.css. #}
+   (it is never rendered directly). The class names are the Margin look's
+   (2026-12-08 redesign), styled in static/css/global.css. #}
 
-{# The main menu. `here` is the item to mark as current ("home", "blog",
-   "links", "now", "reviews", "about", "search", or "" for none); `exact`
-   is false when the page is inside that item rather than the item itself (a
-   post under blog, a review category under reviews). A component can't see
-   the page it is on, so each page template passes these in its own
-   `nav` block (base.html). #}
+{# The main menu, across the top of the page. `here` is the item to mark as
+   current ("blog", "links", "now", "reviews", "about", "search", or "" for
+   none); `exact` is false when the page is inside that item rather than the
+   item itself (a post under blog, a review category under reviews). A
+   component can't see the page it is on, so each page template passes these
+   in its own `nav` block (base.html). There is no "home" item: the
+   wordmark at the top of the cover is the way home. #}
 {% component site_nav(here = "", exact = true) %}
-<nav class="nav" aria-label="Main">
-  {%- for item in [["home", "/", "home"], ["blog", "/1", "blog"], ["links", "/links", "links"], ["now", "/now", "/now"], ["reviews", "/reviews", "reviews"], ["about", "/about", "about"], ["search", "/search", "search"]] -%}
+<nav class="tabs" aria-label="Main" data-pagefind-ignore="all">
+  {%- for item in [["blog", "/1", "blog"], ["links", "/links", "links"], ["now", "/now", "/now"], ["reviews", "/reviews", "reviews"], ["about", "/about", "about"], ["search", "/search", "search"]] -%}
     <a href="{{ item[1] }}"{% if here == item[0] %} aria-current="{% if exact %}page{% else %}true{% endif %}"{% endif %}>{{ item[2] }}</a>
   {%- endfor -%}
 </nav>
 {% endcomponent site_nav %}
 
-{# The red date roundel: month, day and (when `year`) year. It is always a
-   link to the post's own page (Scott, 2026-11-14: "make them permalinks so
+{# "On this page" in the cover: the page's own h2 headings (Zola's page.toc,
+   whose top level is the highest heading level in the text; only h2s are
+   listed). Tera v2 here has no filter to pick the h2s out first, so the
+   list is written whenever there is a toc, and the stylesheet hides it when
+   none of its entries was an h2 (.cover-toc:not(:has(li))). #}
+{% component on_this_page(toc) %}
+{%- if toc | length > 0 -%}
+<nav class="cover-toc" aria-label="On this page">
+  <h2>On this page</h2>
+  <ol>{% for h in toc %}{% if h.level == 2 %}<li><a href="#{{ h.id }}">{{ h.title }}</a></li>{% endif %}{% endfor %}</ol>
+</nav>
+{%- endif -%}
+{% endcomponent on_this_page %}
+
+{# A list of posts, grouped by year: the title, a dotted leader, the day and
+   month, and the description under it (the home page, the posts under a
+   post, a tag's page). The parts of the date come from extra.display_date
+   ("Saturday, 07 Nov 2026"), which tools/prebuild.py writes into every
+   post, because Tera v2's date filter can't parse the ISO date in `date`.
+   "describe" is the placeholder description the new-blog-post script
+   writes; a post that still has it shows no description rather than that
+   word.
+   `skip` is the path of one post to leave out (the post the list sits
+   under). Tera v2 here can't build a filtered list (no filter, map or
+   concat filters, and a `set` inside a loop doesn't outlive it; tried
+   2026-12-08), so the loop steps over it, and the year headings and the
+   list's closing tag look past it: whether a post is the first or last one
+   shown, and which post was shown before it, allow for one skipped post. #}
+{% component post_toc(pages, skip = "") %}
+{%- set count = pages | length -%}
+{%- for p in pages -%}
+  {%- if p.path != skip -%}
+    {%- set d = p.extra.display_date | split(pat=" ") -%}
+    {%- set i = loop.index0 -%}
+    {%- set first_shown = loop.first or (i == 1 and pages[0].path == skip) -%}
+    {%- set last_shown = loop.last or (i == count - 2 and pages[count - 1].path == skip) -%}
+    {%- if first_shown -%}
+      <h3 class="year">{{ d[3] }}</h3><ol class="toc">
+    {%- else -%}
+      {%- if pages[i - 1].path == skip -%}{%- set before = pages[i - 2] -%}{%- else -%}{%- set before = pages[i - 1] -%}{%- endif -%}
+      {%- set b = before.extra.display_date | split(pat=" ") -%}
+      {%- if b[3] != d[3] -%}</ol><h3 class="year">{{ d[3] }}</h3><ol class="toc">{%- endif -%}
+    {%- endif -%}
+    <li><div class="line"><a href="{{ p.path }}">{% if p.extra?.link %}{{<post_link_icon />}}{% endif %}{{ p.extra.display_title }}</a><i aria-hidden="true"></i><time datetime="{{ p.date }}">{{ d[1] }} {{ d[2] }}</time></div>{% if p.description and p.description != "describe" %}<p>{{ p.description }}</p>{% endif %}</li>
+    {%- if last_shown -%}</ol>{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{% endcomponent post_toc %}
+
+{# The note in the margin beside a post's title: its date, which is always
+   a link to the post's own page (Scott, 2026-11-14: "make them permalinks so
    that link posts still have something to link to my posts by"; a link
    post's title on its own page goes to the external site, so the date is
-   its permalink). The parts come from extra.display_date ("Saturday, 07 Nov
-   2026"), which tools/prebuild.py writes into every post and read, because
-   Tera v2's date filter can't parse the ISO date in `date`. The aria-label
-   gives the link a readable name; without it the name would be the three
-   parts run together. #}
-{% component roundel(p, year = false) %}
-{%- set d = p.extra.display_date | split(pat=" ") -%}
-<a class="roundel" href="{{ p.path }}" aria-label="{{ p.extra.display_date }}, permalink"><time datetime="{{ p.date }}"><span class="m">{{ d[2] | upper }}</span><span class="d">{{ d[1] }}</span>{% if year %}<span class="y">{{ d[3] }}</span>{% endif %}</time></a>
-{% endcomponent roundel %}
+   its permalink), and its tags. #}
+{% component post_note(p) %}
+<a class="permalink" href="{{ p.path }}" aria-label="{{ p.extra.display_date }}, permalink"><time datetime="{{ p.date }}">{{ p.extra.display_date }}</time></a>
+{% if p.taxonomies?.tags %}<div class="tags">{% for tag in p.taxonomies.tags %}<a href="/tags/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+{% endcomponent post_note %}
 
-{# One post as a cell of the flyer grid (home page, under a post, a tag's
-   page). `feature` is the wide first cell on the home page: the roundel
-   gains the year and the cell a NEW! sticker.
-   "describe" is the placeholder description the new-blog-post script writes;
-   a post that still has it shows no description rather than that word. #}
-{% component post_cell(p, feature = false) %}
-<li class="cell{% if feature %} feature{% endif %}">
-  {{<roundel p={p} year={feature} />}}
-  <h3><a href="{{ p.path }}">{% if p.extra?.link %}{{<post_link_icon />}} {% endif %}{{ p.extra.display_title }}</a></h3>
-  {% if p.description and p.description != "describe" %}<p>{{ p.description }}</p>{% endif %}
-  {% if p.taxonomies?.tags %}
-    <div class="tags">{% for tag in p.taxonomies.tags %}<a href="/tags/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}</div>
-  {% endif %}
-  {% if feature %}
-    <span class="new" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,1.0 58.7,12.0 71.3,5.9 74.3,19.5 88.3,19.4 85.1,33.1 97.8,39.1 89.0,50.0 97.8,60.9 85.1,66.9 88.3,80.6 74.3,80.5 71.3,94.1 58.7,88.0 50.0,99.0 41.3,88.0 28.7,94.1 25.7,80.5 11.7,80.6 14.9,66.9 2.2,60.9 11.0,50.0 2.2,39.1 14.9,33.1 11.7,19.4 25.7,19.5 28.7,5.9 41.3,12.0"/></svg><b>NEW!</b></span>
-  {% endif %}
-</li>
-{% endcomponent post_cell %}
-
-{# The latest posts as a flyer grid under a heading. On the home page
-   (`feature` true) the newest is the wide feature cell. #}
-{% component latest_posts(post_count = 3, feature = false) %}
-{% set sec = get_section(path="_index.md") %}
-<div class="sale-head"><h2>Latest Posts</h2><a href="/1">Browse all posts</a></div>
-<ol class="flyer">
-  {% for p in sec.pages[:post_count] %}
-    {% if feature and loop.first %}{{<post_cell p={p} feature={true} />}}{% else %}{{<post_cell p={p} />}}{% endif %}
-  {% endfor %}
-</ol>
-{% endcomponent latest_posts %}
-
-{# A whole post on a white sheet: the single-post page (h1 title) and the
-   blog list pages (`list` true: h2 title; the lists render full posts, not
+{# A whole post as a document: the single-post page (h1 title) and the blog
+   list pages (`list` true: h2 title; the lists render full posts, not
    excerpts). display_title and display_date are written into each post's
    [extra] by tools/prebuild.py (titleCase / postdate ports; Tera v2's title
    filter and date parsing don't match the JS originals).
@@ -71,11 +86,11 @@
    - on the post's own page, a link post's title goes to the external site
      it is about, and an ordinary post's title is not a link.
    A link post's title carries the link-post icon in both places. The date
-   roundel is the permalink everywhere. #}
-{% component post_article(p, list = false) %}
-<article class="sheet">
-  <header>
-    {{<roundel p={p} year={true} />}}
+   in the margin is the permalink everywhere. #}
+{% component post_doc(p, list = false) %}
+<article class="doc {% if list %}doc-listed{% else %}doc-post{% endif %}">
+  <header class="doc-head">
+    <div class="note">{{<post_note p={p} />}}</div>
     <{% if list %}h2{% else %}h1{% endif %} class="title">
       {%- if list -%}
         <a href="{{ p.path }}">{% if p.extra?.link %}<span data-pagefind-ignore>{{<post_link_icon />}}</span>{% endif %}{{ p.extra.display_title }}</a>
@@ -85,9 +100,6 @@
         {{ p.extra.display_title }}
       {%- endif -%}
     </{% if list %}h2{% else %}h1{% endif %}>
-    {% if p.taxonomies?.tags %}
-      <div class="meta">{% for tag in p.taxonomies.tags %}<a href="/tags/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}</div>
-    {% endif %}
   </header>
   <div class="prose">
     {% if p.extra?.cover %}
@@ -102,14 +114,14 @@
     {{ p.content | safe }}
   </div>
 </article>
-{% endcomponent post_article %}
+{% endcomponent post_doc %}
 
-{# A Weekly Reads entry on a sheet. Reads use the raw title (no titleCase)
-   and have no tags. #}
-{% component read_article(p, list = false) %}
-<article class="sheet">
-  <header>
-    {{<roundel p={p} year={true} />}}
+{# A Weekly Reads entry as a document. Reads use the raw title (no
+   titleCase) and have no tags. #}
+{% component read_doc(p, list = false) %}
+<article class="doc {% if list %}doc-listed{% else %}doc-post{% endif %}">
+  <header class="doc-head">
+    <div class="note">{{<post_note p={p} />}}</div>
     <{% if list %}h2{% else %}h1{% endif %} class="title">
       {%- if list %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif -%}
     </{% if list %}h2{% else %}h1{% endif %}>
@@ -118,10 +130,10 @@
     {{ p.content | safe }}
   </div>
 </article>
-{% endcomponent read_article %}
+{% endcomponent read_doc %}
 
-{# "Last updated …" under a page's title. `text` is the display_modified
-   string tools/prebuild.py writes. #}
+{# "Last updated …", in the margin beside a page's title. `text` is the
+   display_modified string tools/prebuild.py writes. #}
 {% component updated(date, href, text) %}
 <div class="updated">
   {{<calendar_icon />}}

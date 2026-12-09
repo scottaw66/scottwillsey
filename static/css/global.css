@@ -1,432 +1,461 @@
-/* scottwillsey.com: the Chirashi look (チラシ, a sale flyer), chosen by Scott
-   on 2026-11-13. Yellow ground, navy and red ink, flat, with thin navy rules.
+/* scottwillsey.com: the Margin look, chosen by Scott on 2026-12-08 and
+   converted into the site the same day. A 1970s computer manual: white
+   pages, black ink, and a deep teal cover on the left holding the wordmark
+   and a three-stripe speed band; every section's heading sits in a margin
+   column to the left of its content. Every page type uses the same frame:
+   the cover on the left, the page on the right (the cover goes on top on
+   narrow screens).
+
    The design it was converted from, its references and the decisions behind
    it are in ~/Developer/Sites/webdesign-dashboard/designs/scottwillsey
-   (brief.md; final/chirashi.css is the same look with every value on a
-   tweak bar).
+   (brief.md; final/margin.css is the same look with every value on a tweak
+   bar). The values here are Scott's settings from that tweak bar
+   (2026-12-08); the bar's other options were left out, so this file has one
+   look and no switches.
 
    This is plain CSS and it is the file the site serves: Zola copies static/
    as it is, so there is no CSS build step and these comments are public.
-   (Until 2026-11-14 the source was css/global.css and the tailwindcss
-   command built this file from it; the redesign left no Tailwind utilities
-   to build, and Scott had the step removed.)
+   Nothing is set below 16px (small text is hard for Scott to read).
 
-   Two rules hold everywhere:
-   - Red on the yellow ground is about 3.1:1, so red there is a fill or large
-     display type only; body-size red text sits on white.
-   - Nothing is set below 16px (small text is hard for Scott to read). */
+   Before 2026-12-08 the site wore the Chirashi look (yellow flyer, navy and
+   red ink, Paint Factory headings, date roundels); that file is in git
+   history. */
 
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-/* Headings: sign-painter caps (the face has no lower case). */
-@font-face { font-family: "Paint Factory"; src: url("/fonts/Paint-Factory/PaintFactory-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-/* The home page headline and the day number in every date roundel. */
-@font-face { font-family: "Rotundo"; src: url("/fonts/Rotundo/Rotundo-Fat.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-/* The Japanese stickers. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+/* Headings, the menu, the post list: Scorekard. */
+@font-face { font-family: "Scorekard"; src: url("/fonts/Scorekard/Scorekard-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* The wordmark and the cover's headline: Turbeau. */
+@font-face { font-family: "Turbeau"; src: url("/fonts/Turbeau/Turbeau-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Code and the section numbers (§ 01): Departure Mono. */
+@font-face { font-family: "Departure Mono"; src: url("/fonts/Departure-Mono/DepartureMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* The Japanese stickers and mottos. */
 @font-face { font-family: "Mochiy Pop One"; src: url("/fonts/Mochiy_Pop_One/MochiyPopOne-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   color-scheme: light;
-  --yellow: #ffcf1a;
-  --yellow-pale: #fff3b8;
-  --yellow-light: #fff8d8; /* the home page's post grid: --yellow-pale mixed 55/45 with white */
-  --navy: #161f5c;
-  --red: #e02d16;
-  --blue: #1f44e0;
-  --white: #ffffff;
-
-  --display: "Paint Factory", "Atkinson Hyperlegible Next", sans-serif;
-  --shout: "Rotundo", "Paint Factory", sans-serif;
+  /* colour */
+  --paper: #fff;
+  --ink: #16181d;
+  --muted: #555b66;
+  --rule: #d3d8de;
+  --wash: #f1f3f5;
+  --code-bg: #f1f3f5;   /* inline code */
+  /* Code blocks are dark because the syntax colours (Zola's giallo
+     highlighter) are made for a dark ground; on a light grey they were
+     unreadable (2026-12-08). */
+  --pre-bg: #0f1b20;
+  --pre-fg: #e6eef0;
+  --teal: #0c5563;
+  --link: #0b6272;
+  --red: #c93a1b;
+  --stripe: #ff5c42;
+  --s1: #ff5c42;
+  --s2: #ff8830;
+  --s3: #ffc040;
+  /* layout */
+  --cover-home: 25rem;
+  --cover-page: 18rem;
+  --home-max: 95rem;
+  --page-max: 84rem;
+  --margin-w: 12rem;
+  --margin-gap: 3.5rem;
+  --pane-pad: 3rem;
+  /* The rule under the menu is thicker than the rules between the later
+     sections (Scott, 2026-12-08). */
+  --stripe-top: 9px;
+  --stripe-h: 5px;
+  /* cover */
+  --h1-home: 3.1rem;
+  --h1-page: 2.4rem;
+  --wordmark: 2rem;
+  --band-h: 14px;
+  /* type */
+  --text: 1.25rem;
+  --leading: 1.65;
+  --title-size: 3.25rem;
+  --mh-home: 2rem;
+  --mh-page: 1.5rem;
+  --toc-size: 1.5rem;
+  /* media on /now, the reviews pages and About */
+  --review-now: 27rem;
+  --review-min: 22.5rem;
+  --yt-min: 15rem;
+  --pod-art: 5rem;
+  --portrait: 12.5rem;
+  /* faces */
   --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --display: "Turbeau", "Scorekard", sans-serif;
+  --head: "Scorekard", "Atkinson Hyperlegible Next", sans-serif;
   --jp: "Mochiy Pop One", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --tracking: 0.015em;
-
-  --wrap: 74rem;        /* the page's widest column */
-  --sheet: 70rem;       /* a post or page sheet; Scott's setting, 2026-11-13 */
-  --section-pad: 4rem;
-  --rule: 3px;
-  --radius: 8px;
-  --radius-tab: 6px;
-  --roundel: 4.75rem;   /* a date roundel in the post grid; the larger ones are multiples */
-  --cell-pad: 1.5rem;
-  --tilt: 12deg;        /* how far stickers and roundels turn when pointed at */
+  --mono: "Departure Mono", ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* The page's side padding: at least --pane-pad, and when the window is
+     wider than the content limit, the spare width goes to the right, so the
+     content starts next to the cover. (Scott, 2026-12-08: centring it left a
+     wide gap beside the narrower cover on posts, which undid the point of
+     narrowing it.) */
+  --home-l: var(--pane-pad);
+  --home-r: max(var(--pane-pad), calc(100% - var(--home-max) - var(--pane-pad)));
+  --page-l: var(--pane-pad);
+  --page-r: max(var(--pane-pad), calc(100% - var(--page-max) - var(--pane-pad)));
 }
 
 * { box-sizing: border-box; }
-html { scrollbar-color: var(--navy) var(--yellow); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; scroll-padding-top: 3rem; }
-}
-/* A column, with <main> taking the spare height, so the navy footer sits at
-   the bottom of the window on a short page (a tag with one post, search). */
-body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; background: var(--yellow); color: var(--navy); font: 400 1.25rem/1.6 var(--body); caret-color: var(--red); }
-::selection { background: var(--navy); color: var(--yellow); }
-a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.18em; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 0.2rem; }
-img { max-width: 100%; }
-main { flex: 1; }
-.wrap { width: min(var(--wrap), 100% - clamp(2rem, 6vw, 5rem)); margin-inline: auto; }
-.skip { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: 0.6rem 1rem; background: var(--navy); color: var(--yellow); font-weight: 700; }
-.skip:focus { top: 1rem; }
+html { scrollbar-color: var(--teal) var(--wash); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text)/var(--leading) var(--body); caret-color: var(--red); }
+::selection { background: var(--teal); color: #fff; }
+a { color: var(--link); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--s2); outline-offset: 3px; border-radius: 0.15rem; }
+img { max-width: 100%; height: auto; }
 .icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; fill: currentColor; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: 0.6rem 1rem; background: var(--ink); color: #fff; font-weight: 700; }
+.skip:focus { top: 1rem; color: #fff; }
 
-/* ---- Masthead ---- */
-.masthead { padding-block: 1.5rem; }
-.masthead .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
-.wordmark { display: inline-flex; align-items: center; font: 700 clamp(2.25rem, 4.4vw, 3.125rem)/1 var(--display); letter-spacing: var(--tracking); color: var(--navy); text-decoration: none; }
-.wordmark img { width: 0.84em; height: 0.84em; margin-inline: 0.05em; border-radius: 50%; border: 0.07em solid var(--red); transition: transform 0.3s var(--ease); }
-.wordmark:hover img { transform: rotate(calc(-1 * var(--tilt))) scale(1.15); }
-.nav { display: flex; flex-wrap: wrap; gap: 0.4rem; font: 700 1.375rem/1 var(--display); letter-spacing: 0.03em; }
-.nav a { padding: 0.55rem 0.9rem 0.5rem; border: 2px solid var(--navy); border-radius: var(--radius-tab); background: var(--white); text-decoration: none; transition: transform 0.25s var(--ease), background-color 0.15s; }
-.nav a:hover { background: var(--yellow-pale); transform: translateY(-2px) rotate(-1.5deg); }
-.nav a[aria-current] { background: var(--navy); color: var(--yellow); }
+/* ---- The frame: cover on the left, the page on the right ---- */
+.spread { display: grid; grid-template-columns: var(--cover-page) minmax(0, 1fr); min-height: 100vh; }
+.spread.is-home { grid-template-columns: var(--cover-home) minmax(0, 1fr); }
 
-/* ---- Home: hero ---- */
-.hero { padding-block: 2.75rem var(--section-pad); overflow-x: clip; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
-.shout-box { position: relative; }
-.shout { margin: 0; font: 900 clamp(2.75rem, 7vw, 5.25rem)/1.34 var(--shout); letter-spacing: -0.01em; color: var(--navy); }
-.shout .mark { background: linear-gradient(var(--red), var(--red)) no-repeat 0 96% / 100% 0.14em; padding-bottom: 0.06em; }
-/* Emphasis dots (傍点) over NEW, the way a flyer stresses a word. */
-.shout .dots { position: relative; }
-.shout .dots::before { content: ""; position: absolute; left: 0.1em; right: 0.1em; top: -0.03em; height: 0.17em; background: radial-gradient(circle closest-side, var(--red) 0 92%, transparent 96%) 0 0 / 33.34% 100%; }
-.burst { position: absolute; right: 2%; top: -3.4rem; display: grid; place-items: center; width: 9.25rem; aspect-ratio: 1; transform: rotate(11deg); }
-.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--red); }
-.burst b { position: relative; font: 400 1.185rem/1.2 var(--jp); color: var(--white); text-align: center; }
-.hero p { margin: 0; max-width: 33rem; font-size: 1.08em; line-height: 1.55; }
-.badges { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
-.badges li { display: grid; place-content: center; gap: 0.25rem; width: 9.25rem; aspect-ratio: 1; border: var(--rule) solid var(--navy); border-radius: 50%; background: var(--white); text-align: center; transition: transform 0.35s var(--ease); }
-.badges li:nth-child(1) { transform: rotate(-6deg); }
-.badges li:nth-child(2) { transform: rotate(4deg); }
-.badges li:nth-child(3) { transform: rotate(-2deg); }
-.badges li:hover { transform: rotate(0deg) scale(1.08); }
-.badges b { font: 400 1.13rem/1.15 var(--jp); }
-.badges span { font-weight: 700; font-size: 1rem; line-height: 1.1; color: var(--red); }
+.cover { position: sticky; top: 0; display: flex; flex-direction: column; gap: 1.5rem; height: 100vh; padding: 2rem 1.75rem; overflow-y: auto; background: var(--teal); color: #fff; scrollbar-color: rgb(255 255 255 / 0.4) transparent; container-type: inline-size; }
+.cover a { color: #fff; text-decoration-color: var(--s3); }
+.cover a:hover { color: var(--s3); }
+/* The wordmark is about 8.6 times its font size wide (measured 2026-12-08),
+   so it is capped to fit the cover's inner width: at 18rem it overflowed. */
+.wordmark { display: inline-flex; align-items: center; font: 700 min(var(--wordmark), 100cqi / 8.75)/1 var(--display); letter-spacing: 0.02em; color: #fff; text-decoration: none; }
+.wordmark:hover { color: var(--s3); }
+.wordmark img { width: 0.95em; height: 0.95em; margin-inline: 0.06em; border-radius: 50%; border: 2px solid var(--s3); transition: transform 0.3s var(--ease); }
+.wordmark:hover img { transform: scale(1.15) rotate(-6deg); }
+.cover h1, .cover .headline { margin: 1.25rem 0 0; font: 700 var(--h1-home)/0.96 var(--display); letter-spacing: -0.01em; }
+.cover .headline { font-size: var(--h1-page); }
+.bands { display: grid; gap: calc(var(--band-h) / 2); width: calc(100% + 1.75rem); margin: 1.25rem 0 1.5rem -1.75rem; }
+.bands i { display: block; height: var(--band-h); transform-origin: left; }
+.bands i:nth-child(1) { width: 100%; background: var(--s1); }
+.bands i:nth-child(2) { width: 86%; background: var(--s2); }
+.bands i:nth-child(3) { width: 72%; background: var(--s3); }
+.cover .intro { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.cover .sticker { display: inline-block; margin-top: 1.25rem; font: 400 1.25rem/1 var(--jp); color: var(--s3); transform: rotate(-4deg); transform-origin: left; }
+/* "On this page": the page's own h2 headings, on posts and pages that have
+   them. */
+.cover-toc:not(:has(li)) { display: none; }
+.cover-toc { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.cover-toc h2 { margin: 0 0 0.6rem; font: 700 1.125rem/1.1 var(--head); color: var(--s3); }
+.cover-toc ol { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.3; }
+.cover-toc a { text-decoration: none; }
+.cover-toc a:hover { text-decoration: underline; }
+/* The cover's foot: the mottos, where else to find Scott, the copyright. */
+.cover .close { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.25); font-size: 1.0625rem; }
+.close .mottos { display: grid; gap: 0.3rem; margin-bottom: 0.9rem; font: 400 1.0625rem/1.3 var(--jp); }
+.close nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-weight: 600; }
+.close .copy { margin-top: 0.4rem; }
 
-/* ---- The flyer grid of posts (home, under a post, a tag's page) ---- */
-.sale-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; }
-.sale-head :is(h1, h2) { margin: 0; font: 700 clamp(2.25rem, 4.5vw, 3.25rem)/1 var(--display); letter-spacing: var(--tracking); }
-.sale-head a { font-weight: 700; }
-.sale-head :is(h1, h2) a { text-decoration: none; }
-/* The navy rules between cells are the list's own background showing through
-   its gaps. Cells are flex items, three to a row (a basis under a third,
-   grown to fill), so a last row with fewer cells stretches to fill the row
-   instead of leaving a navy hole (the design used a grid, which did at widths
-   where three cells sit two to a row). */
-.flyer { display: flex; flex-wrap: wrap; gap: var(--rule); margin: 0; padding: 0; overflow: hidden; border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--navy); list-style: none; }
-.cell { flex: 1 1 30%; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 0.3rem 1.1rem; padding: var(--cell-pad); background: var(--white); }
-.cell > :not(.roundel) { grid-column: 2; }
-/* On the home page only, the cells are a light yellow: Scott asked for the
-   pale yellow the menu buttons turn when pointed at, "or maybe very slightly
-   lighter, but not pure white" (2026-11-14), so --yellow-light is a step
-   lighter than --yellow-pale. The grids under a post and on a tag's page
-   stay white. */
-.latest .cell { background: var(--yellow-light); }
-/* The roundel is a link to the post (its permalink); the <time> inside it
-   is display: contents so the three parts stay the roundel's own grid items. */
-.roundel { grid-row: 1 / span 3; display: grid; place-content: center; width: var(--roundel); aspect-ratio: 1; border-radius: 50%; background: var(--red); color: var(--white); line-height: 1; text-align: center; text-decoration: none; transition: transform 0.4s var(--ease); }
-.roundel time { display: contents; }
-.roundel .m { font: 700 1rem/1 var(--display); letter-spacing: 0.08em; }
-.roundel .d { font: 900 calc(var(--roundel) * 0.345)/1.05 var(--shout); }
-.roundel .y { font-weight: 700; font-size: 1rem; }
-.cell:hover .roundel, .roundel:hover, .roundel:focus-visible { transform: rotate(calc(-1 * var(--tilt))) scale(1.07); }
-.cell h3 { margin: 0; font: 700 1.625rem/1.08 var(--display); letter-spacing: var(--tracking); text-wrap: balance; overflow-wrap: anywhere; }
-/* A yellow marker stroke draws itself under the title of the cell pointed at. */
-.cell h3 a { text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 90% / 0 0.34em; transition: background-size 0.4s var(--ease); }
-.cell:hover h3 a, .cell h3 a:focus-visible { background-size: 100% 0.34em; }
-.cell p { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; font-size: 1rem; font-weight: 700; }
-.tags a { color: var(--blue); text-decoration: none; }
-.tags a:hover { text-decoration: underline; }
-/* The latest post as a full-width feature: bigger roundel with the year, and
-   a NEW! sticker in a third column. */
-.cell.feature { flex-basis: 100%; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2rem; padding: calc(var(--cell-pad) * 1.35); }
-.feature .roundel { width: calc(var(--roundel) * 1.85); }
-.feature .roundel .m { font-size: calc(var(--roundel) * 0.29); }
-.feature .roundel .d { font-size: calc(var(--roundel) * 0.68); }
-.feature h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; }
-.feature p { font-size: 1.05em; }
-.new { grid-column: 3 !important; grid-row: 1 / span 3; position: relative; display: grid; place-items: center; width: 7rem; aspect-ratio: 1; transform: rotate(12deg); }
-.new svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--yellow); stroke: var(--navy); stroke-width: 2.5; }
-.new b { position: relative; font: 900 1.375rem/1 var(--shout); }
+.pane { min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; padding: 2rem var(--page-r) 1rem var(--page-l); font: 700 1.3125rem/1 var(--head); }
+.is-home .tabs { padding-inline: var(--home-l) var(--home-r); }
+.tabs a { padding: 0.45rem 0 0.4rem; color: var(--ink); text-decoration: none; box-shadow: inset 0 -4px 0 transparent; transition: box-shadow 0.2s; }
+.tabs a:hover { box-shadow: inset 0 -4px 0 var(--s2); }
+.tabs a[aria-current] { box-shadow: inset 0 -4px 0 var(--red); }
+/* The cover's foot again, under the page on narrow screens (see the end). */
+.colophon { display: none; }
 
-/* ---- Home: the notice board ---- */
-.board { margin-top: var(--section-pad); padding-block: var(--section-pad); background: var(--navy); color: var(--white); }
-.board .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem clamp(2rem, 4vw, 4rem); }
-.board h2 { margin: 0 0 1rem; font: 700 1.875rem/1 var(--display); letter-spacing: 0.03em; color: var(--yellow); }
-.board h2 a { color: inherit; text-decoration: none; }
-.board a:hover { color: var(--yellow); text-decoration-thickness: 0.18em; }
-.changelog { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.5; }
-.changelog time { display: block; font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; }
-/* Each entry is the changelog page's own HTML (templates/index.html), so its
-   paragraphs get the board's spacing here, and screenshots, which sit in
-   paragraphs of their own, are left out of the board. */
-.changelog li > :is(p, ul, ol) { margin: 0.4em 0 0; }
-.changelog li > :is(p, ul, ol):first-of-type { margin-top: 0; }
-.changelog p:has(img) { display: none; }
-/* #updates is the Recent Updates partial, which the pre-commit hook rewrites;
-   #useful is the fixed list beside it. */
-.board :is(#updates, #useful) ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 1.125rem; }
-.board #useful ul { grid-template-columns: 1fr 1fr; }
+/* ---- Sections and documents: each opens with the stripe rule. The first
+   one on a page (right under the menu) is thicker than the rest, and every
+   other one is shaded. ---- */
+.sec, .doc { border-top: var(--stripe-h) solid var(--stripe); }
+main > :first-child { border-top-width: var(--stripe-top); }
+main > :nth-child(even) { background: var(--wash); }
 
-/* ---- Footer ---- */
-.foot { padding-block: 2rem 3rem; background: var(--navy); color: var(--white); border-top: 2px solid color-mix(in srgb, var(--white) 20%, transparent); }
-.foot .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 1.5rem 2rem; align-items: start; }
-.foot p { margin: 0; max-width: 44rem; font-size: 1.125rem; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 700; font-size: 1.125rem; }
-.foot a:hover { color: var(--yellow); }
-.foot .copy { grid-column: 1 / -1; font-size: 1rem; }
+/* Sections (the home page, the posts under a post, a tag's posts): heading
+   in the margin column, content beside it. */
+.sec { display: grid; grid-template-columns: var(--margin-w) minmax(0, 1fr); column-gap: var(--margin-gap); align-items: start; padding: 2.5rem var(--home-r) 3rem var(--home-l); }
+.is-page .sec { padding-inline: var(--page-l) var(--page-r); }
+.mhead { position: sticky; top: 1.5rem; }
+.mhead :is(h1, h2) { margin: 0; font: 700 var(--mh-home)/1.05 var(--head); color: var(--teal); }
+.is-page .mhead :is(h1, h2) { font-size: var(--mh-page); }
+.mhead :is(h1, h2) a { color: inherit; text-decoration: none; }
+.mhead :is(h1, h2) a:hover { color: var(--red); }
+.mhead .more { display: inline-block; margin-top: 0.6rem; font-weight: 600; font-size: 1.125rem; }
+.no { display: block; margin-bottom: 0.45rem; font: 400 1.0625rem/1 var(--mono); letter-spacing: 0.08em; color: var(--red); }
 
-/* ---- A post or a page: a white sheet on the yellow ground ---- */
-.sheet { max-width: var(--sheet); margin: clamp(0.5rem, 2vw, 1.5rem) auto var(--section-pad); padding: clamp(1.5rem, 4.5vw, 3.5rem); border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--white); }
-.sheet > header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.75rem 1.75rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: var(--rule) solid var(--navy); }
-.sheet > header .roundel { grid-row: 1 / span 2; width: calc(var(--roundel) * 1.58); }
-.sheet > header .roundel .m { font-size: calc(var(--roundel) * 0.26); }
-.sheet > header .roundel .d { font-size: calc(var(--roundel) * 0.58); }
-.sheet .title { margin: 0; font: 700 clamp(2.25rem, 5vw, 3.75rem)/1 var(--display); letter-spacing: var(--tracking); color: var(--navy); text-wrap: balance; overflow-wrap: anywhere; }
-.sheet .title a { color: inherit; text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 90% / 0 0.3em; transition: background-size 0.4s var(--ease); }
-.sheet .title a:hover, .sheet .title a:focus-visible { background-size: 100% 0.3em; }
-.sheet .title .icon { margin-right: 0.15em; }
-/* A page (not a post) has no date roundel beside its title. */
-.sheet > header.plain { grid-template-columns: minmax(0, 1fr); }
-/* No tags under the title (Weekly Reads): the roundel spans one row, so the
-   title centres beside it. */
-.sheet > header:not(:has(.meta)) .roundel { grid-row: auto; }
-.meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: 1.0625rem; font-weight: 700; }
-.meta a { color: var(--blue); text-decoration: none; }
-.meta a:hover { text-decoration: underline; }
-/* A list of whole posts (the blog pages, Weekly Reads). minmax(0, 1fr): a
-   plain grid column grows to its widest content, and a long code line made
-   the list 493px wide on a 375px phone (measured in the design, 2026-11-13). */
-.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-pad); padding-bottom: var(--section-pad); }
-/* A sheet's auto side margins make it shrink-to-fit as a grid item, and a
-   long unbroken word then set its width (478px in a 343px column). Here it
-   takes the column's width and is centred by the grid instead. */
-.stack .sheet { width: 100%; min-width: 0; margin: 0; justify-self: center; }
-.stack .sale-head { margin-bottom: calc(1rem - var(--section-pad)); }
-.more, .listing { padding-bottom: var(--section-pad); }
-.listing .after { margin: 1.5rem 0 0; font-weight: 700; }
+/* A list of posts: grouped by year, title, dotted leader, date, and the
+   description under it. */
+.year { margin: 0; padding-bottom: 0.3rem; border-bottom: 2px solid var(--ink); font: 700 1.3125rem/1 var(--head); color: var(--red); }
+.toc + .year { margin-top: 1.75rem; }
+.toc { margin: 0; padding: 0; list-style: none; }
+.toc li { padding-block: 0.95rem; border-bottom: 1px solid var(--rule); }
+.toc .line { display: flex; align-items: last baseline; gap: 0.7rem; }
+.toc .line a { font: 700 var(--toc-size)/1.18 var(--head); color: var(--ink); text-decoration: none; text-wrap: balance; }
+.toc .line a:hover { color: var(--red); }
+.toc .line i { flex: 1; min-width: 1.5rem; border-bottom: 2px dotted #98a0aa; transform: translateY(-0.3em); }
+.toc time { flex: none; font-weight: 600; font-size: 1.0625rem; color: var(--muted); font-variant-numeric: tabular-nums slashed-zero; }
+.toc p { margin: 0.3rem 0 0; max-width: 56ch; font-size: 1.0625rem; line-height: 1.45; color: var(--muted); }
+.toc .icon { margin-right: 0.2em; }
+/* The home page's Code Changelog. Screenshots in an entry stay on the
+   changelog page. */
+.rev { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1.0625rem; line-height: 1.5; }
+.rev th { padding: 0.6rem 1.5rem 0.6rem 0; border-bottom: 1px solid var(--ink); font: 700 1.125rem var(--head); text-align: left; }
+.rev td { padding: 0.75rem 1.5rem 0.75rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.rev tr:last-child td { border-bottom: 0; }
+.rev td:first-child { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero; }
+.rev td > :is(p, ul, ol) { margin: 0.4em 0 0; }
+.rev td > :is(p, ul, ol):first-child { margin-top: 0; }
+.rev p:has(img) { display: none; }
+.rev code { font: 400 1rem var(--mono); }
+/* Recent Updates (the partial the pre-commit hook rewrites) and Useful
+   Stuff. */
+.plain, #updates ul { display: grid; gap: 0.45rem; margin: 0; padding: 0.75rem 0 0; border-top: 2px solid var(--ink); list-style: none; font-size: 1.125rem; }
+.plain.two { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.about { max-width: 64ch; margin: 0; padding-top: 0.75rem; border-top: 2px solid var(--ink); font-size: 1.125rem; }
 
-/* ---- Text inside a sheet (markdown from content/, and the page templates) ---- */
-/* The text fills the sheet (Scott, 2026-11-13: "make the blog post take up
-   its full width"), so --sheet is what sets the line length. */
-.prose { overflow-wrap: break-word; line-height: 1.65; }
+/* ---- A page or a post ---- */
+.doc { padding: 2.5rem var(--page-r) 3rem var(--page-l); }
+.doc-head, .prose { display: grid; grid-template-columns: var(--margin-w) minmax(0, 1fr); column-gap: var(--margin-gap); align-items: start; }
+.doc-head > *, .prose > * { grid-column: 2; min-width: 0; }
+/* The note in the margin beside the title: a post's date (its permalink)
+   and tags, or a page's "Last updated". */
+.doc-head .note { grid-column: 1; grid-row: 1; padding-top: 0.5rem; font-size: 1.0625rem; line-height: 1.4; color: var(--muted); }
+.note time { display: block; font-weight: 700; color: var(--ink); font-variant-numeric: slashed-zero; }
+.note .permalink { color: inherit; text-decoration: none; }
+.note .permalink:hover time { color: var(--red); }
+.note .tags { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.5rem; }
+.note .tags a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.note .tags a:hover { color: var(--red); }
+.note .updated { font-weight: 700; color: var(--red); }
+.note .updated time { color: inherit; }
+.note .updated a { color: inherit; text-decoration: none; }
+.note .icon { width: 1.1em; height: 1.1em; margin-right: 0.3em; vertical-align: -0.15em; }
+.doc-head .title { margin: 0; font: 700 var(--title-size)/1.02 var(--head); text-wrap: balance; }
+.doc-listed .doc-head .title { font-size: calc(var(--title-size) * 0.7); }
+.doc-head .title a { color: var(--ink); text-decoration: none; }
+.doc-head .title a:hover { color: var(--red); }
+.doc-head .title .icon { margin-right: 0.15em; }
+.prose { margin-top: 2rem; overflow-wrap: break-word; }
 .prose > * { margin-block: 0 1.2em; }
-.prose a { color: var(--blue); }
-.prose h1 { margin: 0 0 0.5em; font: 700 1.875rem/1.1 var(--display); letter-spacing: var(--tracking); }
-/* h2 gets a yellow marker stroke behind its words. It is display: inline so
-   the stroke follows the text line by line when a heading wraps; an inline
-   box takes no vertical margins, so the space above and below comes from the
-   two empty block pseudo-elements. No side padding on purpose: padding would
-   turn the empty piece of the h2 before ::before into a line of its own. */
-.prose h2 { display: inline; font: 700 2.125rem/1.1 var(--display); letter-spacing: var(--tracking); color: var(--navy); background: linear-gradient(transparent 56%, var(--yellow) 56%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.prose h2::before { content: ""; display: block; margin-top: 2em; }
-.prose h2::after { content: ""; display: block; margin-bottom: 0.6em; }
-.prose h3 { margin: 1.8em 0 0.5em; font: 700 1.5rem/1.15 var(--display); letter-spacing: var(--tracking); }
+.prose > :last-child { margin-bottom: 0; }
+
+/* The margin headings: the text's own h2s sit in the left column, level with
+   the first thing after them, numbered, with a rule across both columns
+   above. */
+.prose { counter-reset: h2; }
+.prose h2 { font: 700 var(--mh-page)/1.12 var(--head); color: var(--teal); }
+.prose > h2 { grid-column: 1; margin: 0; }
+.prose > h2, .prose > h2 + * { margin-top: 1.4rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.prose > h2::before { counter-increment: h2; content: "§ " counter(h2, decimal-leading-zero); display: block; margin-bottom: 0.4rem; font: 400 1.0625rem/1 var(--mono); letter-spacing: 0.08em; color: var(--red); }
+.prose h3 { margin: 1.6em 0 0.5em; font: 700 1.375rem/1.2 var(--head); }
 .prose :is(h4, h5, h6) { margin: 1.6em 0 0.4em; font: 700 1.25rem/1.2 var(--body); }
 .prose ul, .prose ol { padding-left: 1.2em; }
-.prose li { margin-bottom: 0.6em; }
+.prose li { margin-bottom: 0.5em; }
+.prose li > :is(ul, ol) { margin-top: 0.5em; }
 .prose li::marker { color: var(--red); }
-.prose li > :is(ul, ol) { margin-top: 0.6em; }
-.prose code { padding: 0.1em 0.3em; border-radius: 0.25em; background: var(--yellow-pale); font: max(1rem, 0.86em) var(--mono); overflow-wrap: anywhere; }
-/* Code blocks: Zola's highlighter (Giallo, theme set in zola.toml) writes the
-   block's own colours as a style attribute on <pre>, hence !important; the
-   token colours on the spans inside are kept and read well on navy. */
-.prose pre { padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--navy) !important; color: var(--white) !important; font-size: 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
-.prose pre code { padding: 0; background: none; font-size: 1em; }
-.prose table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.4; }
-.prose th, .prose td { padding: 0.65rem 0.85rem; border: 2px solid var(--navy); text-align: left; vertical-align: top; }
-.prose th { background: var(--navy); color: var(--yellow); font: 700 1.1875rem var(--display); letter-spacing: 0.05em; }
-.prose tbody tr:nth-child(even) { background: var(--yellow-pale); }
-.prose table code { overflow-wrap: normal; }
-.prose img { display: block; max-width: 100%; height: auto; border: var(--rule) solid var(--navy); border-radius: var(--radius); }
+.prose blockquote { margin-inline: 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 4px solid var(--teal); color: var(--ink); }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+/* The Threads embed is a blockquote too; it brings its own box. */
+.prose blockquote.text-post-media { padding: 0; border: 0; }
 /* Embeds carry fixed width attributes wider than a phone (the youtube
    component's 560, a hand-written 710 in allgpts); YouTube keeps 16:9 by
    taking its height from its width. */
 .prose iframe { max-width: 100%; border: 0; }
 .prose iframe[src*="youtube.com/embed"] { height: auto; aspect-ratio: 16 / 9; }
-/* Quotes as speech balloons, the flyer's way of quoting someone. */
-.prose blockquote { position: relative; margin-inline: 0; margin-bottom: 2em; padding: 1rem 1.25rem; border: var(--rule) solid var(--navy); border-radius: 22px; background: var(--yellow-pale); }
-.prose blockquote > :last-child { margin-bottom: 0; }
-.prose blockquote::after { content: ""; position: absolute; left: 2.25rem; bottom: calc(-0.5rem - var(--rule)); width: 1rem; height: 1rem; border-right: var(--rule) solid var(--navy); border-bottom: var(--rule) solid var(--navy); background: var(--yellow-pale); transform: rotate(45deg); }
-/* The Threads embed is a blockquote too; it brings its own box. */
-.prose blockquote.text-post-media { padding: 0; }
-.prose blockquote.text-post-media::after { display: none; }
-/* "Last updated …" under a page's title. */
-.updated { font-weight: 700; font-size: 1.0625rem; color: var(--red); }
-.updated a { color: inherit; text-decoration: none; }
+.prose code { padding: 0.12em 0.35em; border-radius: 0.2em; background: var(--code-bg); font: 400 max(1rem, 0.82em) var(--mono); overflow-wrap: anywhere; }
+/* !important: the giallo highlighter can write its theme's background on
+   the <pre> itself (the Chirashi stylesheet needed the same). */
+.prose pre { padding: 1rem 1.15rem; border-left: 6px solid var(--stripe); background: var(--pre-bg) !important; color: var(--pre-fg); font-size: 1.03125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; }
+.prose pre code { padding: 0; background: none; font-size: 1em; }
+/* The copy button (static/scripts/copy-code.js wraps each <pre> in
+   .code-block): the two-squares icon in the block's top-right corner,
+   always visible, with room kept at the right of the code so it never
+   covers a line. */
+.code-block { position: relative; }
+.prose > .code-block > pre, .code-block > pre { margin: 0; padding-right: 3.25rem; }
+.copy-code { position: absolute; top: 0.55rem; right: 0.55rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; background: transparent; color: color-mix(in srgb, var(--pre-fg) 70%, transparent); cursor: pointer; }
+.copy-code:hover { color: #fff; background: color-mix(in srgb, var(--pre-fg) 14%, transparent); }
+.copy-code:focus-visible { outline: 3px solid var(--stripe); outline-offset: 1px; }
+.copy-code[data-state="done"] { color: var(--stripe); }
+.copy-code[data-state="failed"] { color: #fff; }
+.prose table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1.0625rem; line-height: 1.4; }
+.prose table code { overflow-wrap: normal; }
+.prose th, .prose td { padding: 0.65rem 1.25rem 0.65rem 0; text-align: left; vertical-align: top; }
+.prose th { border-bottom: 1px solid var(--ink); font: 700 1.125rem var(--head); letter-spacing: 0.03em; }
+.prose td { border-bottom: 1px solid var(--rule); }
+.prose tr:last-child td { border-bottom: 0; }
+.prose .icon { width: 1em; height: 1em; vertical-align: -0.12em; }
 
-/* Footnotes. Without script: a red roundel in the text and the notes listed
+/* Footnotes. Without script: a red number in the text and the notes listed
    at the foot of the post. With script, barefoot.min.js swaps each reference
-   for a button (.footnote-button) that opens the note in a small sheet
+   for a button (.footnote-button) that opens the note in a small box
    (.bf-footnote) beside it. */
 .footnote-reference { font-size: 1rem; line-height: 0; vertical-align: 0.35em; }
-.footnote-reference a, .footnote-button { display: inline-grid; place-content: center; min-width: 1.5em; height: 1.5em; margin: 0 0.1em 0 0.15em; padding: 0 0.3em; border: 0; border-radius: 50%; background: var(--red); color: var(--white); font: 700 1rem/1 var(--body); text-decoration: none; }
-.prose .footnotes { margin-top: 2.5em; padding-top: 1em; border-top: var(--rule) solid var(--navy); font-size: 1.0625rem; }
+.footnote-reference a, .footnote-button { display: inline-grid; place-content: center; min-width: 1.5em; height: 1.5em; margin: 0 0.1em 0 0.15em; padding: 0 0.3em; border: 0; border-radius: 50%; background: var(--red); color: #fff; font: 700 1rem/1 var(--body); text-decoration: none; }
+.prose .footnotes { margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--ink); font-size: 1.0625rem; }
 .prose .footnotes ol { padding-left: 1.4em; }
 .footnote-container { display: inline-block; position: relative; text-indent: 0; }
 .footnote-button { position: relative; z-index: 1; vertical-align: 0.35em; cursor: pointer; transition: background-color 0.2s; }
 .footnote-button::after { content: attr(data-fn-number); }
-.footnote-button:hover, .footnote-button.is-active { background: var(--navy); }
-.bf-footnote { position: absolute; left: 0; top: 0; z-index: 3; max-width: 90vw; margin: 1.6em 0; border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--white); color: var(--navy); opacity: 0; transform-origin: 50% 0; transition: opacity 0.25s ease; }
+.footnote-button:hover, .footnote-button.is-active { background: var(--teal); }
+.bf-footnote { position: absolute; left: 0; top: 0; z-index: 3; max-width: 90vw; margin: 1.6em 0; border: 2px solid var(--ink); background: #fff; color: var(--ink); opacity: 0; transform-origin: 50% 0; transition: opacity 0.25s ease; }
 .bf-footnote.footnote-is-active { opacity: 1; }
 .bf-footnote.footnote-is-top { top: auto; bottom: 0; }
-.footnote-wrapper { position: relative; z-index: 5; width: 20em; max-width: 100%; margin: 0; overflow: hidden; border-radius: var(--radius); background: inherit; }
-.footnote-tooltip { position: absolute; top: calc(-0.65em - var(--rule)); z-index: 4; width: 1.3em; height: 1.3em; border: var(--rule) solid var(--navy); background: inherit; transform: rotate(45deg); }
-.footnote-is-top .footnote-tooltip { top: auto; bottom: calc(-0.65em - var(--rule)); }
+.footnote-wrapper { position: relative; z-index: 5; width: 20em; max-width: 100%; margin: 0; overflow: hidden; background: inherit; }
+.footnote-tooltip { position: absolute; top: calc(-0.65em - 2px); z-index: 4; width: 1.3em; height: 1.3em; border: 2px solid var(--ink); background: inherit; transform: rotate(45deg); }
+.footnote-is-top .footnote-tooltip { top: auto; bottom: calc(-0.65em - 2px); }
 .footnote-content { position: relative; z-index: 2; max-height: 22em; overflow: auto; padding: 1em; font: 400 1.0625rem/1.5 var(--body); }
 .footnote-content :first-child { margin-top: 0; }
 .footnote-content :last-child { margin-bottom: 0; }
 
+/* The post list (/1, /reads/N): one document after another; the page
+   numbers under them. The review category pages use the same numbers. */
+.pager { padding: 1.5rem var(--page-r) 3rem var(--page-l); border-top: var(--stripe-h) solid var(--stripe); }
+.pager ul, .doc-reviews nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.pager li, .doc-reviews nav li { margin: 0; }
+.pager :is(a, em, span), .doc-reviews nav :is(a, em, span) { display: inline-grid; place-content: center; min-width: 2.75rem; height: 2.75rem; padding: 0 0.8rem; border: 2px solid var(--ink); font: 700 1.125rem/1 var(--head); font-style: normal; color: var(--ink); text-decoration: none; }
+.pager em, .doc-reviews nav em { background: var(--teal); border-color: var(--teal); color: #fff; }
+.pager a:hover, .doc-reviews nav a:hover { background: var(--ink); color: #fff; }
+.pager :is(.start-ellipsis, .end-ellipsis), .doc-reviews nav :is(.start-ellipsis, .end-ellipsis) { border-color: transparent; }
+
 /* ---- Classes written into content by the site's scripts ---- */
-/* /now: podcasts and food as a ruled panel, artwork beside each line. */
-.podcast-episodes, .food { margin-block: 1rem 2rem; border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--white); }
-.podcast-episodes p, .food p { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); align-items: center; gap: 0.8rem 1.1rem; margin: 0; padding: var(--cell-pad); font-size: 1.125rem; line-height: 1.35; }
-.podcast-episodes img { width: 3.75rem; height: 3.75rem; border-width: 2px; border-radius: 0.4rem; }
-.food p { grid-template-columns: 6.25rem minmax(0, 1fr); }
-.food img { width: 6.25rem; height: 6.25rem; border-width: 2px; }
-/* /now: the latest review cards. */
-.review-now > p, .review > p { display: flex; flex-wrap: wrap; gap: 1rem; }
-.review-now img, .review-grid img { width: 100%; transition: transform 0.35s var(--ease); }
-.review-now img { max-width: 30rem; }
-.review-now a:hover img, .review-grid a:hover img { transform: rotate(calc(var(--tilt) * -0.12)) scale(1.015); }
-/* /now: YouTube history as a small flyer grid. */
-.yt-history { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-block: 1rem 2rem; }
-.yt-video { display: grid; grid-template-rows: auto 1fr; gap: 0.6rem; padding: 1rem; border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--white); }
+/* /now: podcasts, artwork beside each line. */
+.podcast-episodes { border-block: 2px solid var(--ink); }
+.podcast-episodes p { display: grid; grid-template-columns: var(--pod-art) minmax(0, 1fr); align-items: center; gap: 1rem; margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); line-height: 1.35; }
+.podcast-episodes p:last-child { border-bottom: 0; }
+.podcast-episodes img { width: var(--pod-art); height: var(--pod-art); object-fit: cover; display: block; }
+/* /now: YouTube. The video's name comes first, bold; the channel sits at
+   the foot of the card (the markup has the channel first; order puts the
+   title above it). */
+.yt-history { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--yt-min), 100%), 1fr)); gap: 1.25rem; }
+.yt-video { display: grid; grid-template-rows: auto 1fr; gap: 0.6rem; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
 .yt-video p { margin: 0; }
 .yt-video > p:empty, .yt-video div > p:empty { display: none; }
-.yt-video img { width: 100%; border-width: 2px; border-radius: 5px; }
-/* Scott, 2026-11-13: "the youtube channels and video names are hard to
-   distinguish" (both were bold navy at one size). The video's name comes
-   first, bold and larger; the channel sits under it at regular weight on a
-   pale tag, so the two differ in size, weight and ground. The tag is pushed
-   to the foot of the card (margin-top: auto), so tags line up across a row
-   whatever the titles' lengths; its selector carries .yt-video so that
-   ".yt-video p { margin: 0 }" above doesn't cancel that margin. The markup
-   has the channel first; order puts the title above it. */
-.yt-video > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-.yt-video-title { order: 1; font-size: 1.2rem; line-height: 1.25; }
-.yt-video .yt-video-channel { order: 2; margin-top: auto; padding: 0.2rem 0.6rem; border-radius: 5px; background: var(--yellow-pale); font-weight: 400; font-size: 1rem; line-height: 1.4; }
-.yt-video-channel a { font-weight: 600; }
-.yt-video-title a { color: var(--navy); font-weight: 700; text-decoration: none; }
-.yt-video-title a:hover { text-decoration: underline; }
-
-/* ---- Page templates ---- */
-/* Reviews: the four categories as big tabs, and the grid of review cards. */
+.yt-video img { width: 100%; display: block; }
+.yt-video > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.yt-video-title { order: 1; font-size: 1.125rem; line-height: 1.3; }
+.yt-video-title a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.yt-video-title a:hover { color: var(--red); }
+.yt-video .yt-video-channel { order: 2; margin-top: auto; font-size: 1rem; color: var(--muted); }
+.review-now h3 { margin-top: 0.5rem; }
+/* /now: each category's reviews at a set width, as many to a row as fit.
+   The column is fixed rather than 1fr: with 1fr a single review filled a
+   third or a half of the row and jumped between the two as the window
+   passed a threshold (Scott, 2026-12-08: "either small or huge"). */
+.review-now > p { display: grid; grid-template-columns: repeat(auto-fill, min(100%, var(--review-now))); gap: 1rem; }
+/* The reviews pages fill the row: as many columns as fit at --review-min or
+   wider, sharing the row. */
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--review-min), 100%), 1fr)); gap: 1rem; }
+.review-now img, .review-grid img { display: block; width: 100%; transition: transform 0.35s var(--ease); }
+.review-now a:hover img, .review-grid a:hover img { transform: scale(1.015); }
+/* /reviews' random picks (a.random-review, one per category) are always
+   four, so two columns at most: a 2 x 2 grid (Scott, 2026-12-08). Each
+   column is at least half the row, so a third can't fit; one column when
+   half is narrower than --review-min. */
+.review-grid:has(> .random-review) { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--review-min), calc(50% - 0.5rem))), 1fr)); }
 .prose .cats { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; list-style: none; }
-.cats li { margin: 0; transition: transform 0.25s var(--ease); }
-.cats li:hover { transform: translateY(-2px) rotate(-1.5deg); }
-.cats a { display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1rem 0.55rem; border: 2px solid var(--navy); border-radius: var(--radius-tab); background: var(--yellow); color: var(--navy); font: 700 1.375rem/1 var(--display); letter-spacing: 0.03em; text-decoration: none; }
+.cats li { margin: 0; }
+.cats a { display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 1rem; border: 2px solid var(--ink); font: 700 1.125rem/1 var(--head); color: var(--ink); text-decoration: none; }
+.cats a:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
 .cats .icon { width: 1.3em; height: 1.3em; }
-.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); gap: 1rem; margin-block: 1.5rem; }
-/* Page numbers under a list. */
-nav[aria-label="Pagination"] ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; font: 700 1.25rem/1 var(--display); letter-spacing: 0.03em; }
-nav[aria-label="Pagination"] li { margin: 0; }
-nav[aria-label="Pagination"] :is(a, em) { display: block; padding: 0.55rem 0.9rem 0.5rem; border: 2px solid var(--navy); border-radius: var(--radius-tab); background: var(--white); color: var(--navy); font-style: normal; text-decoration: none; white-space: nowrap; }
-nav[aria-label="Pagination"] em { background: var(--navy); color: var(--yellow); }
-nav[aria-label="Pagination"] a:hover { background: var(--yellow-pale); }
-nav[aria-label="Pagination"] span { display: block; padding: 0.55rem 0.3rem; }
-/* Links: the Cool Site Spotlight box, and the contents list in columns
-   (#contents is the heading tools/prebuild.py writes above that list). */
-.spotlight { margin-block: 1.5rem 2.5rem; padding: var(--cell-pad); border: var(--rule) solid var(--navy); border-radius: var(--radius); background: var(--yellow-pale); }
+/* /links: Cool Site Spotlight. */
+.spotlight { padding: 1.25rem 1.5rem; border-block: 2px solid var(--ink); background: var(--wash); }
+.spotlight > h1 { margin: 0 0 1rem; font: 700 1.75rem/1.1 var(--head); color: var(--teal); }
 .spotlight-site { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .spotlight-site > div:last-child { flex: 1 1 18rem; min-width: 0; }
-.spotlight h2::before { display: none; }
+.spotlight-site h2 { margin: 0 0 0.5rem; font: 700 1.5rem/1.2 var(--head); }
+.spotlight-site img { display: block; }
 .spotlight-archive { margin: 1rem 0 0; font-weight: 700; }
-.page-links #contents + ul { columns: 3 12rem; }
-.page-links li { break-inside: avoid; }
-/* About: the portrait, the sticker line under it, the greeting. */
-.portrait img { width: 12.5rem; height: 12.5rem; margin-inline: auto; border-color: var(--red); border-radius: 50%; object-fit: cover; }
-.sticker-line { margin-block: 1.25rem 2rem; font: 400 1.5rem/1.3 var(--jp); text-align: center; }
-.sticker-line span { display: inline-block; transform: rotate(4deg); }
-.hello { font: 700 2rem/1.1 var(--display); letter-spacing: var(--tracking); }
-/* Uses: the row of desk photos. */
-.desk-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
-.desk-photos img { height: 10rem; width: auto; }
-.page-uses .prose > :not(.desk-photos) img { max-width: min(100%, 24rem); margin-block: 0.75rem; }
+.doc-links #contents + ul { columns: 3 12rem; }
+.doc-links li { break-inside: avoid; }
+/* About: the portrait is a circle with a red ring, centred in the text
+   column with the sticker line under it (Scott, 2026-12-08). The width goes
+   on the link, not the image: with fit-content on the link, the image's
+   percentage width made the link as wide as the column. */
+.portrait { display: block; width: min(100%, var(--portrait)); margin-inline: auto; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 4px solid var(--red); border-radius: 50%; }
+.sticker-line { margin-block: 1rem 2rem; font: 400 1.5rem/1.3 var(--jp); color: var(--red); text-align: center; }
+.sticker-line span { display: inline-block; transform: rotate(-3deg); }
+.hello { font: 700 1.75rem/1.2 var(--head); }
+/* /uses */
+.desk-photos { display: flex; flex-wrap: wrap; gap: 1rem; }
+.desk-photos img { display: block; height: 10rem; width: auto; }
+.doc-uses .prose > :not(.desk-photos) img { max-width: min(100%, 24rem); }
 /* Tags: the cloud on /tags, /search and the 404 page. */
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tag-cloud a { padding: 0.35rem 0.7rem; border: 2px solid var(--navy); border-radius: var(--radius-tab); background: var(--white); color: var(--blue); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; }
-.tag-cloud a:hover { background: var(--yellow-pale); }
+.tag-cloud a { padding: 0.35rem 0.75rem; border: 2px solid var(--teal); color: var(--teal); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; }
+.tag-cloud a:hover { background: var(--teal); color: #fff; }
 /* 404 */
-.lost { display: grid; justify-items: center; }
-.lost img { width: min(100%, 25rem); height: auto; border: 0; }
+.lost { display: grid; justify-items: start; }
+.lost img { width: min(100%, 25rem); height: auto; }
 
 /* Search (Pagefind's searchbox component, on /search and the 404 page),
-   restyled through the custom properties it exposes. */
+   restyled through the custom properties it exposes. Pagefind's own
+   selectors carry three ids' worth of specificity and set result text at
+   12-13px, so the size fixes need !important (read from
+   pagefind-component-ui.css, 2026-11-13). */
 pagefind-searchbox.pagefind-ui {
-  --pf-background: var(--white);
-  --pf-text: var(--navy);
-  --pf-text-secondary: var(--navy);
-  --pf-text-muted: var(--navy);
-  --pf-border: var(--navy);
+  --pf-background: #fff;
+  --pf-text: var(--ink);
+  --pf-text-secondary: var(--ink);
+  --pf-text-muted: var(--muted);
+  --pf-border: var(--teal);
   --pf-border-focus: var(--red);
-  --pf-border-radius: var(--radius-tab);
+  --pf-border-radius: 0;
   --pf-input-height: 3.25rem;
   --pf-input-font-size: 1.25rem;
-  --pf-hover: var(--yellow-pale);
+  --pf-hover: var(--wash);
   --pf-result-title-font-size: 1.375rem;
   --pf-result-excerpt-font-size: 1.0625rem;
   --pf-searchbox-max-width: 100%;
   --pf-font: var(--body);
 }
-/* What the custom properties don't reach. Pagefind's stylesheet raises each
-   of its selectors to three ids' worth of specificity (":is(*, #\#)" three
-   times) and sets result text at 12 and 13px and the key hints at 9 and
-   11px, so these need !important (read from pagefind-component-ui.css,
-   2026-11-13). */
+.search-component { margin-bottom: 2.5rem; }
 pagefind-searchbox .pf-searchbox-input { border-width: 2px !important; }
-pagefind-searchbox .pf-searchbox-result-title { font: 700 1.25rem/1.2 var(--display) !important; letter-spacing: var(--tracking); }
+pagefind-searchbox .pf-searchbox-result-title { font: 700 1.25rem/1.2 var(--head) !important; color: var(--teal) !important; }
 pagefind-searchbox .pf-searchbox-result-excerpt { font-size: 1.0625rem !important; }
 pagefind-searchbox :is(.pf-searchbox-status, .pf-searchbox-footer) { font-size: 1rem !important; }
 pagefind-searchbox :is(.pf-trigger-key, .pf-searchbox-footer-key) { min-width: 1.6em !important; height: 1.6em !important; font-size: 1rem !important; }
 /* Pagefind adds hidden screen-reader regions (live announcements) at the end
-   of the page, 1px tall and absolutely placed just below the footer, so /search
-   and the 404 page scrolled by 1px (measured 2026-11-25 at 1440x1100:
-   scrollHeight 1101). Fixed placement keeps them out of the page's height;
-   screen readers still hear them. Pagefind's own rule is !important, so
-   this one needs it too, with one more attribute to outrank it. */
+   of the page, 1px tall and absolutely placed just below the footer, so
+   /search and the 404 page scrolled by 1px (measured 2026-11-25). Fixed
+   placement keeps them out of the page's height; screen readers still hear
+   them. Pagefind's own rule is !important, so this one needs it too, with
+   one more attribute to outrank it. */
 [data-pf-sr-hidden][role] { position: fixed !important; top: 0 !important; left: 0 !important; }
 
-/* One authored moment: the home page's stickers get slapped on, one after
-   another. They are visible before, during and after; only their scale and
-   angle move. */
+/* ---- One authored moment: the speed band runs out from the spine ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .burst { animation: slap 0.55s var(--ease) 0.1s backwards; }
-  .badges li { animation: slap 0.55s var(--ease) backwards; }
-  .badges li:nth-child(1) { animation-delay: 0.25s; }
-  .badges li:nth-child(2) { animation-delay: 0.35s; }
-  .badges li:nth-child(3) { animation-delay: 0.45s; }
-  @keyframes slap { from { scale: 1.45; rotate: -14deg; } }
+  .bands i { animation: run 0.9s var(--ease) backwards; }
+  .bands i:nth-child(2) { animation-delay: 0.08s; }
+  .bands i:nth-child(3) { animation-delay: 0.16s; }
+  @keyframes run { from { scale: 0.3 1; } }
 }
 
-@media (max-width: 1000px) {
-  .cell { flex-basis: 40%; }
+/* ---- Narrow windows: the cover goes on top, everything in one column, and
+   the cover's foot moves under the page (.colophon) ---- */
+@media (max-width: 960px) {
+  .spread, .spread.is-home { grid-template-columns: minmax(0, 1fr); }
+  .cover { position: static; height: auto; overflow: visible; }
+  .cover .close { display: none; }
+  .cover-toc { display: none; }
+  .colophon { display: grid; gap: 0.75rem; padding: 2rem 1.5rem 2.5rem; background: var(--teal); color: #fff; font-size: 1.0625rem; }
+  .colophon a { color: #fff; text-decoration-color: var(--s3); }
+  .colophon a:hover { color: var(--s3); }
+  .colophon .mottos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 400 1.0625rem/1.3 var(--jp); }
+  .colophon nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 600; }
+  .tabs, .is-home .tabs { padding-inline: 1.5rem; font-size: 1.1875rem; gap: 0.2rem 1.2rem; }
+  .sec, .is-page .sec, .doc, .pager { padding-inline: 1.5rem; }
+  .sec, .doc-head, .prose { display: block; }
+  .mhead { position: static; margin-bottom: 1rem; }
+  .doc-head .note { padding: 0 0 0.75rem; }
+  .prose > h2 { margin: 2em 0 0.6em; padding-top: 0.75rem; }
+  .prose > h2 + * { margin-top: 0; padding-top: 0; border-top: 0; }
+  .doc-head .title { font-size: min(var(--title-size), 2.5rem); }
 }
-@media (max-width: 860px) {
-  .hero .wrap, .board .wrap, .foot .wrap { grid-template-columns: minmax(0, 1fr); }
-  .burst { right: 0.9rem; top: -1.4rem; width: 7.25rem; }
-  .burst b { font-size: 1rem; }
-  .nav { font-size: 1.1875rem; }
-  .nav a { padding-inline: 0.65rem; }
-  .cell.feature { grid-template-columns: auto minmax(0, 1fr); padding: var(--cell-pad); }
-  .feature .roundel { width: calc(var(--roundel) * 1.25); }
-  .new { display: none; }
-  .sheet > header .roundel { width: calc(var(--roundel) * 1.15); }
-}
-@media (max-width: 640px) {
-  .cell { flex-basis: 100%; }
-  .badges li { width: 8.25rem; }
-  .cell.feature { grid-template-columns: minmax(0, 1fr); }
-  .cell.feature > * { grid-column: 1; }
-  .feature .roundel { grid-row: auto; }
-  .sheet > header { grid-template-columns: minmax(0, 1fr); }
-  .sheet > header .roundel { grid-row: auto; }
-  /* A table wider than the sheet scrolls sideways inside itself instead of
+@media (max-width: 600px) {
+  .toc .line { display: block; }
+  .toc .line i { display: none; }
+  .toc time { display: block; margin-top: 0.2rem; }
+  /* A table wider than the column scrolls sideways inside itself instead of
      widening the page (the Xcode post's command table is 588px wide). */
   .prose table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
 }

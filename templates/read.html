@@ -3,8 +3,7 @@
 {% block title %}{{ page.title }}{% endblock title %}
 {% block metatitle %}{{ page.title }}{% endblock metatitle %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block cover_toc %}{{<on_this_page toc={page.toc} />}}{% endblock cover_toc %}
 {% block main %}
-<div class="wrap">
-  {{<read_article p={page} />}}
-</div>
+{{<read_doc p={page} />}}
 {% endblock main %}

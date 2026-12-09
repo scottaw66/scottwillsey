@@ -1,14 +1,13 @@
-{# The navy band that closes every page: the About blurb (it was the top of
-   the sidebar before the 2026-11-13 redesign), where else to find Scott, and
-   the copyright line. #}
-<div class="wrap">
-  <p>
-    I write about <a href="/1">computing related topics</a>. You can <a href="/search">search</a> or <a href="/1">browse</a> this site. Most of what I write about here is <a href="/tags/mac/">Mac</a> or web related. <a href="/now">Here</a> is what I'm up to <a href="/now">now</a>, and <a href="/uses">here</a> is what I <a href="/uses">use</a>.
-  </p>
-  <nav aria-label="Elsewhere">
-    <a href="{{ config.extra.mastodon }}">Mastodon</a>
-    <a href="{{ config.extra.github }}">GitHub</a>
-    <a href="/rss.xml">RSS</a>
-  </nav>
-  <div class="copy">&copy; {{ now() | date(format="%Y") }} {{ config.extra.author }}</div>
-</div>
+{# The foot of the cover (and, on narrow screens, the colophon under the
+   page; base.html includes this twice): the mottos, where else to find
+   Scott, and the copyright line. The About blurb that used to sit here is
+   on the home page, in its About section (since the 2026-12-08 Margin
+   redesign). #}
+{# 追跡なし!! 隠し料金なし!! 広告なし!! = "No tracking!! No hidden fees!! No ads!!" #}
+<div class="mottos" lang="ja"><span>追跡なし!!</span><span>隠し料金なし!!</span><span>広告なし!!</span></div>
+<nav aria-label="Elsewhere">
+  <a href="{{ config.extra.mastodon }}">Mastodon</a>
+  <a href="{{ config.extra.github }}">GitHub</a>
+  <a href="/rss.xml">RSS</a>
+</nav>
+<div class="copy">&copy; {{ now() | date(format="%Y") }} {{ config.extra.author }}</div>

@@ -1,20 +1,11 @@
-{# /tags/{tag}/ — the posts with one tag, as a flyer grid #}
+{# /tags/{tag}/ — the posts with one tag, as a list grouped by year #}
 {% extends "base.html" %}
 {% block title %}{{ term.name }}{% endblock title %}
 {% block metatitle %}{{ term.name }}{% endblock metatitle %}
 {% block description %}Posts with tag {{ term.name }}.{% endblock description %}
 {% block main %}
-<section class="listing" aria-label="Blog post list" data-pagefind-ignore>
-  <div class="wrap">
-    <div class="sale-head">
-      <h1><a href="{{ term.path }}">#{{ term.name }}</a></h1>
-      <a href="/tags">Browse all tags</a>
-    </div>
-    <ol class="flyer">
-      {% for p in term.pages %}
-        {{<post_cell p={p} />}}
-      {% endfor %}
-    </ol>
-  </div>
+<section class="sec sec-posts" aria-label="Blog post list" data-pagefind-ignore>
+  <div class="mhead"><h1><a href="{{ term.path }}">#{{ term.name }}</a></h1><a class="more" href="/tags">Browse all tags</a></div>
+  <div class="mbody">{{<post_toc pages={term.pages} />}}</div>
 </section>
 {% endblock main %}

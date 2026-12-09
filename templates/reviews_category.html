@@ -18,25 +18,22 @@
 {% set first = (n - 1) * per %}
 {% set last = first + per %}
 {% set here = "/reviews/" ~ page.extra.category ~ "/1" %}
-<div class="wrap">
-  <article class="sheet page-reviews">
-    <header class="plain"><h1 class="title">{{ cat.title }}</h1></header>
-    <div class="prose">
-      <p>{{ cat.description }} <a href="/reviews">Back to Reviews Page</a></p>
-      {{<updated date={cat.date} href={here} text={cat.display_modified} />}}
-      <div class="review-grid">
-        {% for item in items[first:last] %}
-          <span hidden>{{ item.alttext }}</span>
-          <a href="/images/posts/{{ item.review }}.jpg">
-            {% set r = resize_image(path="src/assets/images/posts/" ~ item.review ~ ".png", width=1000, op="fit_width", format="webp", quality=80) %}
-            <img src="/{{ r.static_path | split(pat="static/") | last }}" width="{{ r.width }}" height="{{ r.height }}" alt="{{ item.alttext }}" loading="lazy" decoding="async" />
-          </a>
-        {% endfor %}
-      </div>
-      {% set nav_base = "/reviews/" ~ page.extra.category ~ "/" %}
-      {{<page_nav current={n} total={total} base={nav_base} />}}
-      <p><a href="/reviews">Back to Reviews Page</a></p>
+<article class="doc doc-reviews">
+  <header class="doc-head"><div class="note">{{<updated date={cat.date} href={here} text={cat.display_modified} />}}</div><h1 class="title">{{ cat.title }}</h1></header>
+  <div class="prose">
+    <p>{{ cat.description }} <a href="/reviews">Back to Reviews Page</a></p>
+    <div class="review-grid">
+      {% for item in items[first:last] %}
+        <span hidden>{{ item.alttext }}</span>
+        <a href="/images/posts/{{ item.review }}.jpg">
+          {% set r = resize_image(path="src/assets/images/posts/" ~ item.review ~ ".png", width=1000, op="fit_width", format="webp", quality=80) %}
+          <img src="/{{ r.static_path | split(pat="static/") | last }}" width="{{ r.width }}" height="{{ r.height }}" alt="{{ item.alttext }}" loading="lazy" decoding="async" />
+        </a>
+      {% endfor %}
     </div>
-  </article>
-</div>
+    {% set nav_base = "/reviews/" ~ page.extra.category ~ "/" %}
+    {{<page_nav current={n} total={total} base={nav_base} />}}
+    <p><a href="/reviews">Back to Reviews Page</a></p>
+  </div>
+</article>
 {% endblock main %}

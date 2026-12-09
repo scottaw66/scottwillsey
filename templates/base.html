@@ -7,13 +7,13 @@
     <meta name="title" content="{% block metatitle %}{{ config.title }}{% endblock metatitle %}" />
     <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    {# The three faces every page draws at once: headings and the menu (Paint
-       Factory), text (Atkinson), and the day number in a date roundel
-       (Rotundo). Mochiy Pop One (the Japanese stickers on the home and About
-       pages) is left to load when it is used. #}
-    <link rel="preload" href="/fonts/Paint-Factory/PaintFactory-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    {# The three faces every page draws at once: the wordmark and the cover's
+       headline (Turbeau), headings and the menu (Scorekard), and text
+       (Atkinson). Departure Mono (code, section numbers) and Mochiy Pop One
+       (the Japanese sticker and mottos) are left to load when used. #}
+    <link rel="preload" href="/fonts/Turbeau/Turbeau-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Scorekard/Scorekard-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Atkinson-Hyperlegible/AtkinsonHyperlegibleNext-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Rotundo/Rotundo-Fat.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -37,22 +37,40 @@
     {# data-pagefind-ignore: without it "Skip to content" was indexed as the
        text of pages that have no other indexed text (a tag's page). #}
     <a class="skip" href="#main" data-pagefind-ignore>Skip to content</a>
-    <header class="masthead" data-pagefind-ignore="all">
-      <div class="wrap">
+    {# The Margin frame (2026-12-08): the teal cover on the left, the page on
+       the right. The home page's cover is wider and carries the headline as
+       its h1 and the intro; on every other page the headline is decoration
+       (the page's own title is its h1) and the cover lists the page's h2s
+       ("On this page") when it has any. #}
+    <div class="spread {% block spread %}is-page{% endblock spread %}">
+      <header class="cover" data-pagefind-ignore="all">
         {% set av = resize_image(path="src/assets/images/saw111.jpg", width=100, op="fit_width", format="webp", quality=80) %}
         <a class="wordmark" href="/" aria-label="scottwillsey, home">sc<img src="/{{ av.static_path | split(pat="static/") | last }}" width="{{ av.width }}" height="{{ av.height }}" alt="" />ttwillsey</a>
+        <div class="cover-main">
+          {% block cover_head %}<p class="headline" aria-hidden="true">So Old,<br />It’s New</p>{% endblock cover_head %}
+          <div class="bands" aria-hidden="true"><i></i><i></i><i></i></div>
+          {% block cover_intro %}{% endblock cover_intro %}
+          {# 新無料サイト!! = "New free site!!" #}
+          <span class="sticker" lang="ja">新無料サイト!!</span>
+          {% block cover_toc %}{% endblock cover_toc %}
+        </div>
+        <div class="close">
+          {% include "partials/footer.html" %}
+        </div>
+      </header>
+      <div class="pane">
         {# Each page template says which menu item it belongs to. #}
         {% block nav %}{{<site_nav />}}{% endblock nav %}
+        <main id="main">
+          {% block main %}{% endblock main %}
+        </main>
+        {# The cover's foot again: shown under the page on narrow screens,
+           where the cover sits on top and its foot is hidden. #}
+        <footer class="colophon" data-pagefind-ignore="all">
+          {% include "partials/footer.html" %}
+        </footer>
       </div>
-    </header>
-
-    <main id="main">
-      {% block main %}{% endblock main %}
-    </main>
-
-    <footer class="foot" data-pagefind-ignore="all">
-      {% include "partials/footer.html" %}
-    </footer>
+    </div>
 
     <script src="/scripts/barefoot.min.js"></script>
     <script>
@@ -73,5 +91,7 @@
       });
       lf.init();
     </script>
+    {# The copy button on code blocks; cachebust as for the stylesheet. #}
+    <script src="{{ get_url(path='scripts/copy-code.js', cachebust=true) | replace(from=config.base_url, to='') | safe }}"></script>
   </body>
 </html>

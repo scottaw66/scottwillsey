@@ -4,22 +4,20 @@
 {% block metatitle %}{{ page.title }}{% endblock metatitle %}
 {% block description %}{{ page.description }}{% endblock description %}
 {% block nav %}{{<site_nav here="now" />}}{% endblock nav %}
+{% block cover_toc %}{{<on_this_page toc={page.toc} />}}{% endblock cover_toc %}
 {% block main %}
-<div class="wrap">
-  <article class="sheet page-now">
-    <header class="plain"><h1 class="title">{{ page.title }}</h1></header>
-    <div class="prose">
-      <p>
-        The <a href="https://nownownow.com/about">"now page"</a> concept comes from
-        an idea by <a href="https://sive.rs">Derek Sivers</a> to have people communicate
-        what they're focused on <b>now</b> at this point in their lives.
-      </p>
-      <p>
-        <b><i>Find all past media reviews on my <a href="/reviews">Reviews page</a>.</i></b>
-      </p>
-      {{<updated date={page.date} href="/now" text={page.extra.display_modified} />}}
-      {{ page.content | safe }}
-    </div>
-  </article>
-</div>
+<article class="doc doc-now">
+  <header class="doc-head"><div class="note">{{<updated date={page.date} href="/now" text={page.extra.display_modified} />}}</div><h1 class="title">{{ page.title }}</h1></header>
+  <div class="prose">
+    <p>
+      The <a href="https://nownownow.com/about">"now page"</a> concept comes from
+      an idea by <a href="https://sive.rs">Derek Sivers</a> to have people communicate
+      what they're focused on <b>now</b> at this point in their lives.
+    </p>
+    <p>
+      <b><i>Find all past media reviews on my <a href="/reviews">Reviews page</a>.</i></b>
+    </p>
+    {{ page.content | safe }}
+  </div>
+</article>
 {% endblock main %}

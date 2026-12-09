@@ -1,5 +1,6 @@
 {# Weekly Reads list pages /reads/1 … /reads/N — same stub mechanism as
-   postlist.html. #}
+   postlist.html: a heading document (the RSS feed in its margin), then the
+   entries, then the page numbers. #}
 {% extends "base.html" %}
 {% block description %}Weekly Reads Page {{ page.extra.page_num }}{% endblock description %}
 {% block main %}
@@ -9,14 +10,14 @@
 {% set total = (sec.pages | length / per) | round(method="ceil") | int %}
 {% set first = (n - 1) * per %}
 {% set last = first + per %}
-<section class="wrap stack" aria-label="Post list" data-pagefind-ignore>
-  <div class="sale-head">
-    <h1>Weekly Reads</h1>
-    <a href="/reads/rss.xml">{{<rss_icon />}} Weekly Reeds RSS Feed</a>
+<header class="doc doc-reads" data-pagefind-ignore>
+  <div class="doc-head">
+    <div class="note"><a href="/reads/rss.xml">{{<rss_icon />}}Weekly Reeds RSS Feed</a></div>
+    <h1 class="title">Weekly Reads</h1>
   </div>
-  {% for p in sec.pages[first:last] %}
-    {{<read_article p={p} list={true} />}}
-  {% endfor %}
-  {{<page_nav current={n} total={total} base="/reads/" />}}
-</section>
+</header>
+{% for p in sec.pages[first:last] %}
+  {{<read_doc p={p} list={true} />}}
+{% endfor %}
+<div class="pager" data-pagefind-ignore>{{<page_nav current={n} total={total} base="/reads/" />}}</div>
 {% endblock main %}
