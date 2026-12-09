@@ -138,6 +138,8 @@ img { max-width: 100%; height: auto; }
 .bands i:nth-child(3) { width: 72%; background: var(--s3); }
 .cover .intro { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
 .cover .sticker { display: inline-block; margin-top: 1.25rem; font: 400 1.25rem/1 var(--jp); color: var(--s3); transform: rotate(-4deg); transform-origin: left; }
+/* A little more room under the home page's intro (Scott, 2026-12-09). */
+.cover .intro + .sticker { margin-top: 1.75rem; }
 /* "On this page": the page's own h2 headings, on posts and pages that have
    them. */
 .cover-toc:not(:has(li)) { display: none; }
