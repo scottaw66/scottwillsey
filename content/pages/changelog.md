@@ -8,6 +8,20 @@ template = "changelog.html"
 display_modified = "Monday, 04 Mar 2024 20:00:41"
 +++
 
+### 2026-12-09
+
+**Another** whole new site design. I'm SORRY!!! (I'm not sorry).
+
+[{{<img src="posts/20261209-home-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.png" alt="20261209-home" />}}](/images/posts/20261209-home-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.jpg)
+
+[{{<img src="posts/20261209-links-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.png" alt="20261209-links" />}}](/images/posts/20261209-links-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.jpg)
+
+[{{<img src="posts/20261209-now-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.png" alt="20261209-now" />}}](/images/posts/20261209-now-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.jpg)
+
+[{{<img src="posts/20261209-search-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.png" alt="20261209-search" />}}](/images/posts/20261209-search-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.jpg)
+
+[{{<img src="posts/20261209-book-reviews-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.png" alt="20261209-book-reviews" />}}](/images/posts/20261209-book-reviews-8823c8ea-4c79-4db5-a5ec-ca2902e403ab.jpg)
+
 ### 2026-11-27
 
 Updated podcast history scripts for Tripod app's listening history export.
