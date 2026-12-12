@@ -1,11 +1,11 @@
 +++
 title = "Links"
 description = "Sites and other stuff I like and that you should too."
-date = 2026-12-10T16:53:13-08:00
+date = 2026-12-11T20:59:48-08:00
 path = "/links"
 template = "links.html"
 [extra]
-display_modified = "Thursday, 10 Dec 2026 16:53:13"
+display_modified = "Friday, 11 Dec 2026 20:59:48"
 +++
 
 ## Contents
@@ -1208,6 +1208,7 @@ Lex Friedman, creator of many things including [Lex's Games by Lex Friedman](htt
 - [Kurzgesagt – In a Nutshell](https://www.youtube.com/@kurzgesagt)
 - [Larry Chen](https://www.youtube.com/@LarryChenPhoto)
 - [Learn Korean with GO! Billy Korean](https://www.youtube.com/@GoBillyKorean)
+- [LegalEagle](https://www.youtube.com/@LegalEagle)
 - [Leslie Hanna](https://www.youtube.com/@LeslieDriven)
 - [Lewis Hamilton](https://www.youtube.com/@lewishamilton)
 - [Life Music And Everything Else ](https://www.youtube.com/@lifemusicandeverythingelse4048)
